@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HUMG Ngoại ngữ</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <aside class="app-sidebar">
+        <a class="brand" asp-controller="Home" asp-action="Index">HUMG<span>Ngoại ngữ</span></a>
+        <nav class="sidebar-nav">
+            <a asp-controller="Home" asp-action="Index" class="active">Tổng quan</a>
+            <span class="nav-heading">Quản lý</span>
+            <a href="#">Sinh viên</a>
+            <a href="#">Khoa &amp; lớp</a>
+            <a href="#">Ngoại ngữ</a>
+            <a href="#">Chứng chỉ</a>
+            <a href="#">Chuẩn đầu ra</a>
+            <span class="nav-heading">Thi &amp; kết quả</span>
+            <a href="#">Kỳ thi</a>
+            <a href="#">Đăng ký dự thi</a>
+            <a href="#">Kết quả thi</a>
+            <span class="nav-heading">Hệ thống</span>
+            <a href="#">Người dùng &amp; phân quyền</a>
+            <a asp-controller="Home" asp-action="Privacy">Báo cáo</a>
+        </nav>
+    </aside>
+
+    <div class="app-shell">
+        <header class="app-header">
+            <button class="sidebar-toggle" type="button" aria-label="Mở menu điều hướng">☰</button>
+            <div>
+                <div class="breadcrumb-text">Hệ thống quản lý</div>
+                <h1>@ViewData["Title"]</h1>
+            </div>
+            <div class="ms-auto d-flex align-items-center">
+                <partial name="_LoginPartial" />
+            </div>
+        </header>
+        <main class="app-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

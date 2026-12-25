@@ -1,0 +1,16 @@
+@using HUMG.QuanLyNgoaiNgu.Models.Entities
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <span class="text-white-50 me-3">@UserManager.GetUserName(User)</span>
+    <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+        <button type="submit" class="btn btn-outline-light btn-sm">Đăng xuất</button>
+    </form>
+}
+else
+{
+    <a class="btn btn-outline-light btn-sm" asp-area="Identity" asp-page="/Account/Login">Đăng nhập</a>
+}
